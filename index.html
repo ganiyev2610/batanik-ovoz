@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Botanika &amp; Musiqa — Yashil Studio</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces (editorial display) & Plus Jakarta Sans / Inter (crisp UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              950: '#0b1912',
+              900: '#132a1e',
+              800: '#1c3d2c',
+              700: '#27523c',
+              600: '#356b4f',
+            },
+            sand: {
+              50: '#fbf8f2',
+              100: '#f5efe4',
+              200: '#eadec9',
+              300: '#dcc8a8',
+            },
+            cream: {
+              50: '#fffdf9',
+              100: '#faf4e8',
+            },
+            terracotta: {
+              500: '#c96a4b',
+              600: '#ad5336',
+              100: '#fbeae4',
+              200: '#f5d2c6',
+            },
+            moss: {
+              500: '#597d5b',
+              600: '#436245',
+              100: '#e7f0e7',
+            }
+          },
+          boxShadow: {
+            'botanical': '0 18px 45px -16px rgba(19, 42, 30, 0.14)',
+            'card': '0 10px 28px -12px rgba(19, 42, 30, 0.08)',
+            'drawer': '-18px 0 50px rgba(11, 25, 18, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #fbf8f2;
+      color: #132a1e;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .studio-surface {
+      background-color: #fbf8f2;
+      background-image:
+        radial-gradient(circle at 10% 8%, rgba(89, 125, 91, 0.09), transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(201, 106, 75, 0.08), transparent 38%),
+        radial-gradient(circle at 72% 88%, rgba(39, 82, 60, 0.07), transparent 44%);
+    }
+
+    /* Custom subtle range input */
+    input[type="range"].sound-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #dfd1b9;
+      outline: none;
+    }
+    input[type="range"].sound-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #132a1e;
+      border: 2px solid #fbf8f2;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 25, 18, 0.25);
+    }
+    input[type="range"].sound-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #132a1e;
+      border: 2px solid #fbf8f2;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 25, 18, 0.25);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5efe4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbb899;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #356b4f;
+    }
+
+    .glass-backdrop {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 1.1s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.22s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.44s; }
+  </style>
+</head>
+<body class="studio-surface min-h-screen text-forest-900 antialiased selection:bg-terracotta-500/20 selection:text-forest-950">
+
+  <!-- Sticky Top Header with Brand, Sound Mood Switcher & Jump Links -->
+  <header class="sticky top-0 z-30 border-b border-sand-200/90 bg-cream-50/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand Identity -->
+      <a href="#bosh-sahifa" class="flex items-center gap-3 group">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-forest-900 text-cream-50 shadow-sm transition group-hover:bg-forest-800">
+          <!-- Custom Leaf & Sound Wave Emblem SVG -->
+          <svg class="h-6 w-6 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" class="text-terracotta-500" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-editorial block text-lg font-bold tracking-tight text-forest-950 sm:text-xl">
+            Botanika &amp; Musiqa
+          </span>
+          <span class="block text-[11px] font-semibold tracking-wider text-terracotta-600 uppercase">
+            Yashil Studio
+          </span>
+        </div>
+      </a>
+
+      <!-- Quick Jump Links (Desktop) -->
+      <nav aria-label="Asosiy bo‘limlar" class="hidden items-center gap-6 text-sm font-medium text-forest-800 lg:flex">
+        <a href="#osimliklar-katalogi" class="transition hover:text-terracotta-600">O‘simliklar</a>
+        <a href="#kundalik-marosimlar" class="transition hover:text-terracotta-600">Marosimlar</a>
+        <a href="#studiyamiz-haqida" class="transition hover:text-terracotta-600">Studiyamiz</a>
+      </nav>
+
+      <!-- Ambient Sound Mood Switcher + Mening Xonam Button -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <!-- Mood Switcher Pills -->
+        <div
+          id="headerMoodSwitcher"
+          role="group"
+          aria-label="Muhit tovushi rejimlari"
+          class="flex items-center rounded-2xl border border-sand-200 bg-sand-100/90 p-1"
+        >
+          <button
+            type="button"
+            data-mood="rain"
+            class="mood-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold transition"
+          >
+            🌧️ Yomg‘ir
+          </button>
+          <button
+            type="button"
+            data-mood="breeze"
+            class="mood-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold transition"
+          >
+            🍃 O‘rmon shamoli
+          </button>
+          <button
+            type="button"
+            data-mood="teahouse"
+            class="mood-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold transition"
+          >
+            🍵 Issiq choyxona
+          </button>
+        </div>
+
+        <!-- Global Play/Pause Sound Toggle -->
+        <button
+          id="globalSoundToggleBtn"
+          type="button"
+          aria-pressed="false"
+          class="inline-flex items-center gap-2 rounded-2xl border border-forest-900/20 bg-cream-100 px-3 py-2 text-xs font-semibold text-forest-900 transition hover:border-forest-900/40 hover:bg-sand-200/70"
+        >
+          <span id="globalSoundBars" class="hidden items-end gap-0.5 h-3.5">
+            <span class="eq-bar w-0.5 h-full rounded-full bg-terracotta-500"></span>
+            <span class="eq-bar w-0.5 h-full rounded-full bg-forest-700"></span>
+            <span class="eq-bar w-0.5 h-full rounded-full bg-terracotta-500"></span>
+          </span>
+          <span id="globalSoundLabel">▶ Ovozni yoqish</span>
+        </button>
+
+        <!-- Mening Xonam Drawer Trigger -->
+        <button
+          id="openMyRoomBtn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-2xl bg-forest-900 px-3.5 py-2 text-xs font-semibold text-cream-50 shadow-sm transition hover:bg-forest-800 sm:text-sm"
+        >
+          <span>Mening Xonam</span>
+          <span
+            id="myRoomCountBadge"
+            class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-terracotta-500 px-1.5 text-[11px] font-bold text-white"
+          >
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Jump Links Strip -->
+    <div class="flex items-center justify-around border-t border-sand-200/80 bg-sand-100/75 px-2 py-1.5 text-xs font-medium text-forest-800 lg:hidden">
+      <a href="#osimliklar-katalogi" class="rounded-lg px-2.5 py-1 hover:bg-sand-200">O‘simliklar</a>
+      <a href="#kundalik-marosimlar" class="rounded-lg px-2.5 py-1 hover:bg-sand-200">Marosimlar</a>
+      <a href="#studiyamiz-haqida" class="rounded-lg px-2.5 py-1 hover:bg-sand-200">Studiyamiz</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section: Combining Indoor Plants with Calm Soundscapes -->
+    <section id="bosh-sahifa" class="mx-auto max-w-7xl px-4 pt-8 pb-12 sm:px-6 lg:px-8 lg:pt-14 lg:pb-16">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <!-- Hero Copy (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-moss-500/25 bg-moss-100 px-3.5 py-1.5 text-xs font-semibold text-moss-600">
+            <span class="h-2 w-2 rounded-full bg-moss-500"></span>
+            <span>Tabiiy yashillik + sintezlangan sokin muhit tovushlari</span>
+          </div>
+
+          <h1 class="mt-5 text-3xl font-bold leading-[1.15] tracking-tight text-forest-950 sm:text-5xl lg:text-[3.3rem]">
+            Xonangizdagi yashil barglar va <span class="text-terracotta-600">nafas oluvchi musiqa</span>
+          </h1>
+
+          <p class="mt-4 max-w-2xl text-base leading-relaxed text-forest-800/85 sm:text-lg">
+            <strong>Botanika &amp; Musiqa — Yashil Studio</strong>da xona o‘simliklarining parvarish ritmi sokin tabiat tovushlari bilan uyg‘unlashadi. Diqqatni jamlash, dam olish va ichki xotirjamlik uchun o‘zingizga mos juftlikni yarating.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#osimliklar-katalogi"
+              class="inline-flex items-center justify-center rounded-2xl bg-terracotta-500 px-6 py-3.5 text-sm font-semibold text-white shadow-botanical transition hover:bg-terracotta-600"
+            >
+              O‘simlik va tovushlarni kashf etish
+            </a>
+            <button
+              id="heroOpenRoomBtn"
+              type="button"
+              class="inline-flex items-center justify-center rounded-2xl border border-forest-900/20 bg-cream-100 px-6 py-3.5 text-sm font-semibold text-forest-900 transition hover:border-forest-900/45 hover:bg-sand-200/70"
+            >
+              Mening Xonamni ochish
+            </button>
+          </div>
+
+          <!-- Studio Highlights -->
+          <div class="mt-9 grid grid-cols-3 gap-4 border-t border-sand-200 pt-6">
+            <div>
+              <div class="font-editorial text-xl font-bold text-forest-950 sm:text-2xl">6 xil</div>
+              <div class="mt-0.5 text-xs text-forest-800/75">Saralangan xona o‘simligi</div>
+            </div>
+            <div>
+              <div class="font-editorial text-xl font-bold text-forest-950 sm:text-2xl">3 muhit</div>
+              <div class="mt-0.5 text-xs text-forest-800/75">Jonli Web Audio ohangi</div>
+            </div>
+            <div>
+              <div class="font-editorial text-xl font-bold text-forest-950 sm:text-2xl">0% shovqin</div>
+              <div class="mt-0.5 text-xs text-forest-800/75">Yumshoq filtrlangan tovush</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Soundscape Console Card (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl border border-sand-200 bg-cream-100/95 p-5 shadow-botanical sm:p-6">
+            <div class="flex items-center justify-between border-b border-sand-200 pb-4">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-600">
+                  Muhit audiopilti
+                </span>
+                <h2 id="activeSoundTitle" class="mt-0.5 text-xl font-bold text-forest-950 sm:text-2xl">
+                  Yomg‘ir
+                </h2>
+              </div>
+              <span
+                id="activeSoundStatusPill"
+                class="rounded-xl bg-sand-200/90 px-3 py-1 text-xs font-semibold text-forest-800"
+              >
+                To‘xtatilgan
+              </span>
+            </div>
+
+            <p id="activeSoundDescription" class="mt-3.5 text-sm leading-relaxed text-forest-800/85">
+              Poyandoz barglariga mayin urilayotgan yomg‘ir tomchilarining yumshoq pushti shovqini — chuqur o‘qish va xotirjamlik uchun.
+            </p>
+
+            <!-- Mood Selector Inside Console -->
+            <div class="mt-4 grid grid-cols-3 gap-2">
+              <button
+                type="button"
+                data-console-mood="rain"
+                class="console-mood-btn rounded-2xl border p-2.5 text-left transition"
+              >
+                <span class="block text-base">🌧️</span>
+                <span class="mt-1 block text-xs font-bold text-forest-950">Yomg‘ir</span>
+              </button>
+              <button
+                type="button"
+                data-console-mood="breeze"
+                class="console-mood-btn rounded-2xl border p-2.5 text-left transition"
+              >
+                <span class="block text-base">🍃</span>
+                <span class="mt-1 block text-xs font-bold text-forest-950">O‘rmon shamoli</span>
+              </button>
+              <button
+                type="button"
+                data-console-mood="teahouse"
+                class="console-mood-btn rounded-2xl border p-2.5 text-left transition"
+              >
+                <span class="block text-base">🍵</span>
+                <span class="mt-1 block text-xs font-bold text-forest-950">Issiq choyxona</span>
+              </button>
+            </div>
+
+            <!-- Play / Pause & Volume Controls -->
+            <div class="mt-5 rounded-2xl border border-sand-200 bg-cream-50 p-4">
+              <div class="flex items-center justify-between gap-4">
+                <button
+                  id="consolePlayBtn"
+                  type="button"
+                  class="inline-flex items-center gap-2 rounded-2xl bg-forest-900 px-4 py-2.5 text-xs font-semibold text-cream-50 shadow-sm transition hover:bg-forest-800 sm:text-sm"
+                >
+                  <span id="consolePlayIcon">▶</span>
+                  <span id="consolePlayText">Tinglashni boshlash</span>
+                </button>
+
+                <div class="flex flex-1 flex-col gap-1">
+                  <div class="flex items-center justify-between text-[11px] font-semibold text-forest-800/80">
+                    <span>Ovoz balandligi</span>
+                    <span id="volumeValueLabel">45%</span>
+                  </div>
+                  <input
+                    id="masterVolumeSlider"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="45"
+                    aria-label="Ovoz balandligi"
+                    class="sound-slider w-full"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between rounded-2xl border border-moss-500/20 bg-moss-100/75 px-3.5 py-2.5 text-xs text-forest-900">
+              <span>Juftlangan o‘simlik: <strong id="pairedPlantHint" class="font-semibold text-moss-600">Monstera Deliciosa</strong></span>
+              <button
+                id="focusPairedPlantBtn"
+                type="button"
+                class="font-semibold text-terracotta-600 hover:underline"
+              >
+                Ko‘rish →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Plant & Soundscape Explorer -->
+    <section id="osimliklar-katalogi" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-terracotta-600">
+            Yashil kolleksiya
+          </span>
+          <h2 class="mt-1 text-2xl font-bold text-forest-950 sm:text-4xl">
+            Xona o‘simliklari va ohanglar
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-forest-800/80 sm:text-base">
+            Kategoriya yoki nom bo‘yicha saralang, o‘simlikka biriktirilgan muhit tovushini eshitib ko‘ring yoki kartaga bosib batafsil parvarish yo‘riqnomasini oching.
+          </p>
+        </div>
+
+        <!-- Live Search Input -->
+        <div class="w-full md:w-72">
+          <label for="plantSearchInput" class="sr-only">O‘simlik yoki ohang qidirish</label>
+          <div class="relative">
+            <input
+              id="plantSearchInput"
+              type="text"
+              placeholder="Masalan: Monstera, Lavanda..."
+              class="w-full rounded-2xl border border-sand-300 bg-cream-50 py-2.5 pl-10 pr-4 text-sm text-forest-900 placeholder-forest-800/45 focus:border-terracotta-500 focus:outline-none"
+            />
+            <svg class="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-forest-800/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="plantCategoryBar" class="mt-7 flex flex-wrap gap-2">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Plant Cards Grid -->
+      <div id="plantsGrid" class="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="emptyPlantsState" class="mt-8 hidden rounded-3xl border border-sand-200 bg-sand-100/80 p-10 text-center">
+        <p class="font-editorial text-lg font-semibold text-forest-950">
+          Mos o‘simlik topilmadi
+        </p>
+        <p class="mt-1 text-sm text-forest-800/75">
+          Boshqa kalit so‘z kiriting yoki “Barchasi” bo‘limiga qayting.
+        </p>
+        <button
+          id="resetPlantFiltersBtn"
+          type="button"
+          class="mt-4 rounded-xl bg-forest-900 px-4 py-2 text-xs font-semibold text-cream-50 hover:bg-forest-800"
+        >
+          Filtrlarni tiklash
+        </button>
+      </div>
+    </section>
+
+    <!-- Daily Focus & Calm Rituals Section -->
+    <section id="kundalik-marosimlar" class="border-y border-sand-200/90 bg-sand-100/70 py-12 sm:py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold uppercase tracking-wider text-moss-600">
+            Kundalik marosimlar
+          </span>
+          <h2 class="mt-1 text-2xl font-bold text-forest-950 sm:text-4xl">
+            Diqqat, iliqlik va sokinlik lahzalari
+          </h2>
+          <p class="mt-2 text-sm text-forest-800/80 sm:text-base">
+            Kun davomidagi ehtiyojingizga qarab o‘simlik va ohangni birga yoqing — har bir marosim bir bosishda ishga tushadi.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Ritual 1: Ertalabki quyosh va choy -->
+          <article class="flex flex-col justify-between rounded-3xl border border-sand-200 bg-cream-50 p-6 shadow-card transition hover:-translate-y-1 hover:border-terracotta-500/50">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-terracotta-100 text-xl">
+                  🌅
+                </span>
+                <span class="rounded-full bg-sand-100 px-3 py-1 text-xs font-semibold text-terracotta-600">
+                  07:30 – 10:30
+                </span>
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-forest-950">
+                Ertalabki quyosh va choy
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-forest-800/80">
+                Yangi kunni iliq choy, xushbo‘y rozmarin yoki fikus barglari hamda mayin choyxona ohanglari bilan sokin boshlang.
+              </p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-sand-200 pt-4">
+              <span class="text-xs font-medium text-forest-800/75">Rozmarin + Issiq choyxona</span>
+              <button
+                type="button"
+                data-ritual-mood="teahouse"
+                data-ritual-plant="rozmarin"
+                class="ritual-trigger-btn rounded-xl bg-forest-900 px-3.5 py-2 text-xs font-semibold text-cream-50 transition hover:bg-terracotta-500"
+              >
+                Marosimni yoqish
+              </button>
+            </div>
+          </article>
+
+          <!-- Ritual 2: Ish stolida diqqat -->
+          <article class="flex flex-col justify-between rounded-3xl border border-sand-200 bg-cream-50 p-6 shadow-card transition hover:-translate-y-1 hover:border-moss-500/50">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-moss-100 text-xl">
+                  🌿
+                </span>
+                <span class="rounded-full bg-sand-100 px-3 py-1 text-xs font-semibold text-moss-600">
+                  10:30 – 17:30
+                </span>
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-forest-950">
+                Ish stolida diqqat
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-forest-800/80">
+                Chidamli zamiokulkas yoki sansevieriya yonida yomg‘irning bir maromdagi shovqini chalg‘ituvchi fikrlarni tinchlantiradi.
+              </p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-sand-200 pt-4">
+              <span class="text-xs font-medium text-forest-800/75">Sansevieriya + Yomg‘ir</span>
+              <button
+                type="button"
+                data-ritual-mood="rain"
+                data-ritual-plant="sansevieriya"
+                class="ritual-trigger-btn rounded-xl bg-forest-900 px-3.5 py-2 text-xs font-semibold text-cream-50 transition hover:bg-terracotta-500"
+              >
+                Marosimni yoqish
+              </button>
+            </div>
+          </article>
+
+          <!-- Ritual 3: Kechki dam olish -->
+          <article class="flex flex-col justify-between rounded-3xl border border-sand-200 bg-cream-50 p-6 shadow-card transition hover:-translate-y-1 hover:border-forest-700/50">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-sand-200/80 text-xl">
+                  🌙
+                </span>
+                <span class="rounded-full bg-sand-100 px-3 py-1 text-xs font-semibold text-forest-800">
+                  19:30 – 23:00
+                </span>
+              </div>
+              <h3 class="mt-5 text-xl font-bold text-forest-950">
+                Kechki dam olish
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-forest-800/80">
+                Kun yakunida lavanda ifori va o‘rmon shamolining yumshoq esishi asab tizimini bo‘shashtirib, tinch uyquga tayyorlaydi.
+              </p>
+            </div>
+            <div class="mt-6 flex items-center justify-between border-t border-sand-200 pt-4">
+              <span class="text-xs font-medium text-forest-800/75">Lavanda + O‘rmon shamoli</span>
+              <button
+                type="button"
+                data-ritual-mood="breeze"
+                data-ritual-plant="lavanda"
+                class="ritual-trigger-btn rounded-xl bg-forest-900 px-3.5 py-2 text-xs font-semibold text-cream-50 transition hover:bg-terracotta-500"
+              >
+                Marosimni yoqish
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer with Studio Note & Interactive Reset / Care Tips -->
+  <footer id="studiyamiz-haqida" class="bg-forest-950 text-cream-100">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <div class="font-editorial text-2xl font-bold text-cream-50">
+            Botanika &amp; Musiqa — Yashil Studio
+          </div>
+          <p class="mt-3 max-w-md text-sm leading-relaxed text-cream-100/80">
+            Bizning maqsadimiz — uyingiz va ish joyingizda tabiiy barglarning tirik nafasi bilan sokin akustik muhitni birlashtirishdir. Barcha muhit ohanglari brauzer ichida jonli sintez qilinadi.
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <h3 class="font-editorial text-base font-semibold text-emerald-300">
+            Foydali parvarish eslatmasi
+          </h3>
+          <p id="footerCareTipText" class="mt-3 rounded-2xl border border-forest-800 bg-forest-900/70 p-4 text-xs leading-relaxed text-cream-100/85">
+            Sug‘orishdan oldin tuproqning yuqori 2–3 sm qatlamini barmoq bilan tekshiring — ortiqcha namlik ildizlar uchun eng katta xavf hisoblanadi.
+          </p>
+          <button
+            id="nextCareTipBtn"
+            type="button"
+            class="mt-2.5 text-xs font-semibold text-terracotta-200 transition hover:text-white hover:underline"
+          >
+            Yana bir maslahat ko‘rsatish →
+          </button>
+        </div>
+
+        <div class="md:col-span-3 flex flex-col justify-between">
+          <div>
+            <h3 class="font-editorial text-base font-semibold text-emerald-300">
+              Studio sozlamalari
+            </h3>
+            <p class="mt-2 text-xs text-cream-100/75">
+              “Mening Xonam” ro‘yxatini yoki tanlangan ohang holatini boshlang‘ich holatga qaytarishingiz mumkin.
+            </p>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button
+              id="footerResetRoomBtn"
+              type="button"
+              class="rounded-xl border border-forest-700 bg-forest-900 px-3.5 py-2 text-xs font-semibold text-cream-100 transition hover:border-terracotta-500 hover:bg-forest-800"
+            >
+              Xonani tiklash
+            </button>
+            <button
+              id="footerOpenRoomBtn"
+              type="button"
+              class="rounded-xl bg-terracotta-500 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-terracotta-600"
+            >
+              Mening Xonam
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-forest-800/90 pt-6 text-xs text-cream-100/65 sm:flex-row">
+        <p>© <span id="footerYear">2026</span> Botanika &amp; Musiqa — Yashil Studio.</p>
+        <p>Sokin o‘sish va tiniq diqqat uchun yaratilgan</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PLANT CARE & SOUND PAIRING MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="plantDetailModal"
+    class="glass-backdrop fixed inset-0 z-50 hidden items-center justify-center bg-forest-950/60 p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="plantModalTitle"
+  >
+    <div class="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-sand-200 bg-cream-50 p-6 shadow-botanical sm:p-7">
+      <button
+        id="closePlantModalBtn"
+        type="button"
+        aria-label="Oynani yopish"
+        class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-sand-100 text-forest-800 transition hover:bg-sand-200 hover:text-forest-950"
+      >
+        ✕
+      </button>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="plantModalCategory" class="rounded-full bg-moss-100 px-3 py-1 text-xs font-semibold text-moss-600">
+          Kategoriya
+        </span>
+        <span id="plantModalDifficulty" class="rounded-full bg-terracotta-100 px-3 py-1 text-xs font-semibold text-terracotta-600">
+          Parvarish darajasi
+        </span>
+      </div>
+
+      <div class="mt-4 flex items-start gap-4">
+        <div id="plantModalEmoji" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-sand-200 bg-sand-100 text-3xl">
+          🌿
+        </div>
+        <div>
+          <h3 id="plantModalTitle" class="text-2xl font-bold text-forest-950 sm:text-3xl">
+            O‘simlik nomi
+          </h3>
+          <p id="plantModalLatin" class="mt-0.5 text-sm italic text-forest-800/75">
+            Botanik nomi
+          </p>
+        </div>
+      </div>
+
+      <p id="plantModalDesc" class="mt-4 text-sm leading-relaxed text-forest-800/90 sm:text-base">
+        Tavsif
+      </p>
+
+      <!-- Care Telemetry Grid -->
+      <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="rounded-2xl border border-sand-200 bg-sand-100/75 p-3.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-forest-800/65">Yorug‘lik</div>
+          <div id="plantModalLight" class="mt-1 text-sm font-bold text-forest-950">—</div>
+        </div>
+        <div class="rounded-2xl border border-sand-200 bg-sand-100/75 p-3.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-forest-800/65">Sug‘orish ritmi</div>
+          <div id="plantModalWater" class="mt-1 text-sm font-bold text-forest-950">—</div>
+        </div>
+        <div class="rounded-2xl border border-sand-200 bg-sand-100/75 p-3.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-forest-800/65">Qiyinlik darajasi</div>
+          <div id="plantModalDiffText" class="mt-1 text-sm font-bold text-terracotta-600">—</div>
+        </div>
+      </div>
+
+      <!-- Paired Soundscape Box -->
+      <div class="mt-4 rounded-2xl border border-moss-500/25 bg-moss-100/75 p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-moss-600">
+              Juftlangan muhit ohangi
+            </span>
+            <h4 id="plantModalSoundTitle" class="font-editorial text-base font-bold text-forest-950">
+              Ohang nomi
+            </h4>
+          </div>
+          <button
+            id="plantModalPlaySoundBtn"
+            type="button"
+            class="rounded-xl bg-forest-900 px-3.5 py-2 text-xs font-semibold text-cream-50 transition hover:bg-forest-800"
+          >
+            ♪ Ohangni eshitish
+          </button>
+        </div>
+        <p id="plantModalPairingNote" class="mt-2 text-xs leading-relaxed text-forest-800/85">
+          Uyg‘unlik sharhi
+        </p>
+      </div>
+
+      <!-- Care Steps -->
+      <div class="mt-4 rounded-2xl border border-sand-200 bg-sand-100/60 p-4">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-forest-900">
+          Parvarish bo‘yicha amaliy tavsiyalar
+        </h4>
+        <ul id="plantModalTipsList" class="mt-2 list-disc space-y-1.5 pl-5 text-sm text-forest-800/90">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-sand-200 pt-5">
+        <button
+          id="closePlantModalFooterBtn"
+          type="button"
+          class="rounded-2xl border border-sand-300 bg-sand-100 px-4 py-2.5 text-sm font-semibold text-forest-900 transition hover:bg-sand-200"
+        >
+          Yopish
+        </button>
+        <button
+          id="plantModalAddToRoomBtn"
+          type="button"
+          class="rounded-2xl bg-terracotta-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-terracotta-600"
+        >
+          + Mening Xonamga qo‘shish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- "MENING XONAM" (MY ROOM) SLIDE-OVER DRAWER                            -->
+  <!-- ===================================================================== -->
+  <div
+    id="myRoomDrawerOverlay"
+    class="glass-backdrop fixed inset-0 z-50 hidden justify-end bg-forest-950/55"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="myRoomDrawerTitle"
+  >
+    <aside class="flex h-full w-full max-w-md flex-col justify-between border-l border-sand-200 bg-cream-50 p-6 shadow-drawer">
+      <!-- Top Header -->
+      <div class="flex items-center justify-between border-b border-sand-200 pb-4">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-moss-600">
+            Shaxsiy yashil burchak
+          </span>
+          <h3 id="myRoomDrawerTitle" class="text-2xl font-bold text-forest-950">
+            Mening Xonam
+          </h3>
+        </div>
+        <button
+          id="closeMyRoomBtn"
+          type="button"
+          aria-label="Panelni yopish"
+          class="flex h-9 w-9 items-center justify-center rounded-full bg-sand-100 text-forest-800 transition hover:bg-sand-200 hover:text-forest-950"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Care Summary & Watering Reminders Overview -->
+      <div class="mt-4 grid grid-cols-2 gap-3">
+        <div class="rounded-2xl border border-sand-200 bg-sand-100/80 p-3.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-forest-800/65">
+            O‘rtacha qiyinlik
+          </div>
+          <div id="roomAvgDifficulty" class="mt-1 font-editorial text-base font-bold text-forest-950">
+            —
+          </div>
+        </div>
+        <div class="rounded-2xl border border-sand-200 bg-sand-100/80 p-3.5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-forest-800/65">
+            Sug‘orish eslatmasi
+          </div>
+          <div id="roomWateringSummary" class="mt-1 text-xs font-bold leading-snug text-terracotta-600">
+            —
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Plants List -->
+      <div id="myRoomListContainer" class="my-4 flex-1 space-y-3 overflow-y-auto pr-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="border-t border-sand-200 pt-4">
+        <div class="flex items-center justify-between gap-2.5">
+          <button
+            id="clearMyRoomBtn"
+            type="button"
+            class="rounded-2xl border border-sand-300 bg-sand-100 px-4 py-2.5 text-xs font-semibold text-forest-900 transition hover:bg-sand-200 sm:text-sm"
+          >
+            Ro‘yxatni tozalash
+          </button>
+          <button
+            id="closeMyRoomDoneBtn"
+            type="button"
+            class="flex-1 rounded-2xl bg-forest-900 px-5 py-2.5 text-xs font-semibold text-cream-50 transition hover:bg-forest-800 sm:text-sm"
+          >
+            Katalogga qaytish
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Subtle Notification Toast -->
+  <div
+    id="studioToast"
+    class="pointer-events-none fixed bottom-5 left-1/2 z-[60] hidden -translate-x-1/2 rounded-2xl border border-forest-800 bg-forest-900 px-5 py-3 text-xs font-semibold text-cream-50 shadow-botanical sm:text-sm"
+  >
+    <span id="studioToastText">Yangilandi</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * BOTANIKA & MUSIQA — YASHIL STUDIO
+     * Web Audio API sintezatori, interaktiv o'simliklar katalogi va "Mening Xonam"
+     * =========================================================================
+     */
+
+    // 1. Ambient Soundscapes Definitions
+    const SOUND_MOODS = {
+      rain: {
+        id: 'rain',
+        label: 'Yomg‘ir',
+        emoji: '🌧️',
+        description: 'Poyandoz barglariga mayin urilayotgan yomg‘ir tomchilarining yumshoq pushti shovqini — chuqur o‘qish va xotirjamlik uchun.',
+        pairedPlantId: 'monstera',
+        pairedPlantName: 'Monstera Deliciosa'
+      },
+      breeze: {
+        id: 'breeze',
+        label: 'O‘rmon shamoli',
+        emoji: '🍃',
+        description: 'Qarag‘ay va barglar orasidan esayotgan muloyim shabada — filtrlangan havo oqimi va tabiiy dam olish uchun.',
+        pairedPlantId: 'lavanda',
+        pairedPlantName: 'Lavanda'
+      },
+      teahouse: {
+        id: 'teahouse',
+        label: 'Issiq choyxona',
+        emoji: '🍵',
+        description: 'Iliq garmonik ohanglar va mayin piyola-qo‘ng‘iroq sadolari — ertalabki choy va sokin mulohaza uchun.',
+        pairedPlantId: 'rozmarin',
+        pairedPlantName: 'Rozmarin'
+      }
+    };
+
+    // 2. Curated Indoor Plants Catalog
+    const PLANT_CATEGORIES = [
+      'Barchasi',
+      'Kam yorug‘lik',
+      'Havoni tozalovchi',
+      'Xushbo‘y'
+    ];
+
+    const INDOOR_PLANTS = [
+      {
+        id: 'monstera',
+        name: 'Monstera Deliciosa',
+        latin: 'Monstera deliciosa • Teshikbargli liana',
+        emoji: '🌿',
+        categories: ['Havoni tozalovchi', 'Kam yorug‘lik'],
+        primaryCategory: 'Havoni tozalovchi',
+        careLevel: 'Oson',
+        difficultyScore: 1,
+        lightNeeds: 'Tarqoq yorug‘lik / yarim soya',
+        wateringRhythm: 'Har 7–9 kunda bir',
+        wateringShort: 'Haftada ~1 marta',
+        soundMood: 'rain',
+        soundLabel: 'Yomg‘ir',
+        pairingNote: 'Tropik yomg‘ir tovushi keng bargli monsteraning tabiiy o‘rmon muhitini yodga soladi.',
+        description: 'Yirik va o‘ymakor barglari bilan xonaga darhol tirik tropik nafosat bag‘ishlaydigan mashhur o‘simlik. To‘g‘ridan-to‘g‘ri quyosh nuri barglarini kuydirishi mumkin.',
+        careTips: [
+          'Tuproqning ustki 3–4 sm qismi quriganida sug‘oring.',
+          'Barglaridagi changni vaqti-vaqti bilan nam mato bilan artib turing.',
+          'Baland o‘sgan shoxlarini tayanch tayoqchaga bog‘lab yo‘naltiring.'
+        ]
+      },
+      {
+        id: 'fikus',
+        name: 'Fikus Elastika',
+        latin: 'Ficus elastica • Kauchukli fikus',
+        emoji: '🪴',
+        categories: ['Havoni tozalovchi'],
+        primaryCategory: 'Havoni tozalovchi',
+        careLevel: 'O‘rtacha',
+        difficultyScore: 2,
+        lightNeeds: 'Yorqin, tarqoq nur',
+        wateringRhythm: 'Har 6–8 kunda bir',
+        wateringShort: '6–8 kunda 1 marta',
+        soundMood: 'rain',
+        soundLabel: 'Yomg‘ir',
+        pairingNote: 'Sokin yomg‘ir ohangi yaltiroq bargli fikus ostida kitob mutolaa qilishni yoqimli qiladi.',
+        description: 'To‘q yashil va yaltiroq barglari intererga vazminlik va uyg‘unlik beradi. Joy o‘zgarishini uncha yoqtirmaydi, shuning uchun doimiy yorug‘ joy tanlang.',
+        careTips: [
+          'Keskir harorat o‘zgarishlari va sovuq yelvizakdan asrang.',
+          'Yozda barglariga yengil suv purkab turing.',
+          'Drenaj teshikli tuvakdan foydalaning, suvni taglikda turg‘izmang.'
+        ]
+      },
+      {
+        id: 'lavanda',
+        name: 'Lavanda',
+        latin: 'Lavandula angustifolia • Xushbo‘y buta',
+        emoji: '💜',
+        categories: ['Xushbo‘y'],
+        primaryCategory: 'Xushbo‘y',
+        careLevel: 'O‘rtacha',
+        difficultyScore: 2,
+        lightNeeds: 'Ko‘p yorug‘lik (kuniga 5–6 soat)',
+        wateringRhythm: 'Har 5–7 kunda bir',
+        wateringShort: '5–7 kunda 1 marta',
+        soundMood: 'breeze',
+        soundLabel: 'O‘rmon shamoli',
+        pairingNote: 'O‘rmon shamoli va lavandaning tabiiy ifori kechki dam olish muhitini yaratadi.',
+        description: 'Kumushrang-yashil barglari va tinchlantiruvchi efir moylari bilan mashhur o‘simlik. Kechki dam olish va uyquga tayyorlanish burchagiga juda mos.',
+        careTips: [
+          'Yaxshi drenajli, qumloq-unumdor tuproqni afzal ko‘radi.',
+          'Ortib ketgan suv ildizlarini chirishiga olib kelishi mumkin — ehtiyot bo‘ling.',
+          'Gullashdan keyin shoxlarini biroz uchlash shaklni saqlaydi.'
+        ]
+      },
+      {
+        id: 'sansevieriya',
+        name: 'Sansevieriya',
+        latin: 'Dracaena trifasciata • Qilichbarg',
+        emoji: '🌱',
+        categories: ['Kam yorug‘lik', 'Havoni tozalovchi'],
+        primaryCategory: 'Kam yorug‘lik',
+        careLevel: 'Juda oson',
+        difficultyScore: 1,
+        lightNeeds: 'Kam yorug‘likdan yorqin nurgacha',
+        wateringRhythm: 'Har 12–14 kunda bir',
+        wateringShort: '2 haftada 1 marta',
+        soundMood: 'rain',
+        soundLabel: 'Yomg‘ir',
+        pairingNote: 'Kam parvarish talab qiluvchi sansevieriya va yomg‘ir ohangi ish stolida diqqatni saqlaydi.',
+        description: 'Eng chidamli va parvarishi yengil xona o‘simliklaridan biri. Ish stoli, yotoqxona yoki yorug‘lik kamroq tushadigan burchaklar uchun ajoyib tanlov.',
+        careTips: [
+          'Tuproq to‘liq quriguncha kuting — ortiqcha sug‘ormang.',
+          'Qish oylarida sug‘orish oralig‘ini 3 haftagacha uzaytirish mumkin.',
+          'Xona harorati 15°C–28°C oralig‘ida o‘zini juda yaxshi his qiladi.'
+        ]
+      },
+      {
+        id: 'zamiokulkas',
+        name: 'Zamiokulkas',
+        latin: 'Zamioculcas zamiifolia • Dollar daraxti',
+        emoji: '🍃',
+        categories: ['Kam yorug‘lik'],
+        primaryCategory: 'Kam yorug‘lik',
+        careLevel: 'Juda oson',
+        difficultyScore: 1,
+        lightNeeds: 'Kam va o‘rtacha yorug‘lik',
+        wateringRhythm: 'Har 10–14 kunda bir',
+        wateringShort: '10–14 kunda 1 marta',
+        soundMood: 'breeze',
+        soundLabel: 'O‘rmon shamoli',
+        pairingNote: 'Sokin shamol shabadasi va zamiokulkasning barqaror barglari ish muhitini yengillashtiradi.',
+        description: 'Ildiz ostidagi tugunlarida suv zaxirasini saqlaydigan, nihoyatda sabrli va nafis bargli o‘simlik. Band jadvalga ega insonlar uchun juda qulay.',
+        careTips: [
+          'To‘g‘ridan-to‘g‘ri kuchli quyosh nuri barglarini sarg‘aytirishi mumkin.',
+          'Faqat tuproq yaxshi quriganidan keyin oz-ozdan sug‘oring.',
+          'Yangi chiqayotgan yosh novdalarni sindirib qo‘ymaslikka e’tibor bering.'
+        ]
+      },
+      {
+        id: 'rozmarin',
+        name: 'Rozmarin',
+        latin: 'Salvia rosmarinus • Xushbo‘y giyoh',
+        emoji: '🌾',
+        categories: ['Xushbo‘y', 'Havoni tozalovchi'],
+        primaryCategory: 'Xushbo‘y',
+        careLevel: 'O‘rtacha',
+        difficultyScore: 2,
+        lightNeeds: 'Yorqin quyoshli deraza oldi',
+        wateringRhythm: 'Har 5–6 kunda bir',
+        wateringShort: '5–6 kunda 1 marta',
+        soundMood: 'teahouse',
+        soundLabel: 'Issiq choyxona',
+        pairingNote: 'Iliq choyxona ohanglari va rozmarinning tetiklantiruvchi ifori ertalabki choy bilan uyg‘unlashadi.',
+        description: 'Ignasimon barglariga tegilganda o‘ziga xos tetiklantiruvchi ifor taratuvchi o‘simlik. Quyosh tushadigan oshxona yoki ish burchagini bezaydi.',
+        careTips: [
+          'Havo aylanishi yaxshi va yorug‘ joyda o‘stiring.',
+          'Tuproq yuzasi quriy boshlaganda mo‘tadil namlang.',
+          'Choy yoki taom uchun kerakli shoxchalarni ehtiyotkorlik bilan qirqib oling.'
+        ]
+      }
+    ];
+
+    const CARE_TIPS_POOL = [
+      'Sug‘orishdan oldin tuproqning yuqori 2–3 sm qatlamini barmoq bilan tekshiring — ortiqcha namlik ildizlar uchun eng katta xavf hisoblanadi.',
+      'Kechki payt lavanda yoki o‘rmon shamoli tovushini 30–40% ovozda qo‘yib, ekrandan 15 daqiqa uzoqlashish dam olishni tezlashtiradi.',
+      'Kam yorug‘likka chidamli o‘simliklarni ham derazadan 1.5–2.5 metr masofada tutish ularning barglarini yanada sog‘lom qiladi.',
+      'Qish mavsumida isitish batareyalari havoni quritadi — barglar atrofida namlik muvozanatini kuzatib boring.'
+    ];
+
+    // =========================================================================
+    // WEB AUDIO API AMBIENT SOUNDSCAPE ENGINE
+    // =========================================================================
+    const soundEngine = {
+      ctx: null,
+      masterGain: null,
+      activeNodeGroup: null,
+      isPlaying: false,
+      currentMood: 'rain',
+      volume: 0.45,
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.volume;
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+        return true;
+      },
+
+      stopCurrentNodes() {
+        if (this.activeNodeGroup) {
+          try {
+            this.activeNodeGroup.stop();
+          } catch (_) {
+            // Ignore already-stopped nodes
+          }
+          this.activeNodeGroup = null;
+        }
+      },
+
+      createPinkNoiseBuffer(ctx, durationSeconds = 4) {
+        const length = Math.floor(ctx.sampleRate * durationSeconds);
+        const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+        const output = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+
+        for (let i = 0; i < length; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+          b6 = white * 0.115926;
+        }
+        return buffer;
+      },
+
+      buildMoodNodes(moodId) {
+        const ctx = this.ctx;
+        const out = ctx.createGain();
+        out.gain.value = 0.0001;
+        out.gain.linearRampToValueAtTime(0.85, ctx.currentTime + 0.6);
+        out.connect(this.masterGain);
+
+        const disposables = [];
+
+        if (moodId === 'rain') {
+          // Soft rain: looping pink noise through gentle bandpass + lowpass warmth
+          const noiseSrc = ctx.createBufferSource();
+          noiseSrc.buffer = this.createPinkNoiseBuffer(ctx, 4);
+          noiseSrc.loop = true;
+
+          const bandpass = ctx.createBiquadFilter();
+          bandpass.type = 'bandpass';
+          bandpass.frequency.value = 920;
+          bandpass.Q.value = 0.45;
+
+          const lowpass = ctx.createBiquadFilter();
+          lowpass.type = 'lowpass';
+          lowpass.frequency.value = 2600;
+
+          noiseSrc.connect(bandpass);
+          bandpass.connect(lowpass);
+          lowpass.connect(out);
+          noiseSrc.start();
+
+          disposables.push(() => {
+            noiseSrc.stop();
+            noiseSrc.disconnect();
+          });
+        } else if (moodId === 'breeze') {
+          // Soft forest breeze: slow LFO modulating a warm filtered noise sweep
+          const noiseSrc = ctx.createBufferSource();
+          noiseSrc.buffer = this.createPinkNoiseBuffer(ctx, 5);
+          noiseSrc.loop = true;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 420;
+          filter.Q.value = 1.4;
+
+          const lfo = ctx.createOscillator();
+          lfo.type = 'sine';
+          lfo.frequency.value = 0.12; // gentle ~8.3s gust cycle
+
+          const lfoGain = ctx.createGain();
+          lfoGain.gain.value = 220;
+
+          lfo.connect(lfoGain);
+          lfoGain.connect(filter.frequency);
+
+          noiseSrc.connect(filter);
+          filter.connect(out);
+
+          noiseSrc.start();
+          lfo.start();
+
+          disposables.push(() => {
+            noiseSrc.stop();
+            lfo.stop();
+            noiseSrc.disconnect();
+            lfo.disconnect();
+          });
+        } else {
+          // Issiq choyxona: warm harmonic drone + gentle periodic bell/chime overtone
+          const freqs = [174.61, 261.63, 329.63]; // F3, C4, E4 warm fifth/major chord
+          const oscs = freqs.map((freq, idx) => {
+            const osc = ctx.createOscillator();
+            osc.type = idx === 0 ? 'sine' : 'triangle';
+            osc.frequency.value = freq;
+
+            const g = ctx.createGain();
+            g.gain.value = idx === 0 ? 0.14 : 0.055;
+
+            const lp = ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.value = 780;
+
+            osc.connect(g);
+            g.connect(lp);
+            lp.connect(out);
+            osc.start();
+            return osc;
+          });
+
+          // Gentle chime pulse every 4.2s
+          const chimeInterval = setInterval(() => {
+            if (!this.isPlaying || this.currentMood !== 'teahouse' || !this.ctx) return;
+            const now = this.ctx.currentTime;
+            const chimeOsc = this.ctx.createOscillator();
+            const chimeGain = this.ctx.createGain();
+            chimeOsc.type = 'sine';
+            chimeOsc.frequency.setValueAtTime(523.25, now); // C5
+
+            chimeGain.gain.setValueAtTime(0.0001, now);
+            chimeGain.gain.linearRampToValueAtTime(0.07, now + 0.04);
+            chimeGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+            chimeOsc.connect(chimeGain);
+            chimeGain.connect(out);
+            chimeOsc.start(now);
+            chimeOsc.stop(now + 2.5);
+          }, 4200);
+
+          disposables.push(() => {
+            clearInterval(chimeInterval);
+            oscs.forEach(o => {
+              o.stop();
+              o.disconnect();
+            });
+          });
+        }
+
+        return {
+          stop: () => {
+            disposables.forEach(fn => fn());
+            out.disconnect();
+          }
+        };
+      },
+
+      play(moodId = null) {
+        if (moodId && SOUND_MOODS[moodId]) {
+          this.currentMood = moodId;
+        }
+        if (!this.ensureContext()) {
+          showToast('Brauzeringiz Web Audio API ni qo‘llab-quvvatlamaydi');
+          return;
+        }
+        this.stopCurrentNodes();
+        this.activeNodeGroup = this.buildMoodNodes(this.currentMood);
+        this.isPlaying = true;
+        syncSoundUI();
+      },
+
+      pause() {
+        this.stopCurrentNodes();
+        this.isPlaying = false;
+        syncSoundUI();
+      },
+
+      toggle(moodId = null) {
+        if (moodId && SOUND_MOODS[moodId] && moodId !== this.currentMood) {
+          this.play(moodId);
+          return;
+        }
+        if (this.isPlaying) {
+          this.pause();
+        } else {
+          this.play(moodId || this.currentMood);
+        }
+      },
+
+      setVolume(percentValue) {
+        const clamped = Math.max(0, Math.min(100, Number(percentValue) || 0));
+        this.volume = clamped / 100;
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.04);
+        }
+        const label = document.getElementById('volumeValueLabel');
+        if (label) label.textContent = `${clamped}%`;
+      }
+    };
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const studioState = {
+      selectedCategory: 'Barchasi',
+      searchQuery: '',
+      myRoomIds: ['monstera', 'lavanda'],
+      activeModalPlantId: null,
+      tipIndex: 0
+    };
+
+    // =========================================================================
+    // HELPERS & TOAST
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('studioToast');
+      const text = document.getElementById('studioToastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    // =========================================================================
+    // SOUND MOOD & CONSOLE UI SYNC
+    // =========================================================================
+    function syncSoundUI() {
+      const mood = SOUND_MOODS[soundEngine.currentMood] || SOUND_MOODS.rain;
+      const playing = soundEngine.isPlaying;
+
+      // Header mood pills
+      document.querySelectorAll('#headerMoodSwitcher .mood-pill').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-mood') === mood.id;
+        btn.className = isCurrent
+          ? 'mood-pill rounded-xl bg-forest-900 px-2.5 py-1.5 text-xs font-semibold text-cream-50 shadow-sm transition'
+          : 'mood-pill rounded-xl px-2.5 py-1.5 text-xs font-semibold text-forest-800 transition hover:bg-sand-200/80';
+      });
+
+      // Console mood cards
+      document.querySelectorAll('.console-mood-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-console-mood') === mood.id;
+        btn.className = isCurrent
+          ? 'console-mood-btn rounded-2xl border border-terracotta-500 bg-terracotta-100/85 p-2.5 text-left transition'
+          : 'console-mood-btn rounded-2xl border border-sand-200 bg-cream-50 p-2.5 text-left transition hover:border-forest-700/40';
+      });
+
+      // Global toggle button
+      const globalBtn = document.getElementById('globalSoundToggleBtn');
+      const globalBars = document.getElementById('globalSoundBars');
+      const globalLabel = document.getElementById('globalSoundLabel');
+      if (globalBtn && globalBars && globalLabel) {
+        globalBtn.setAttribute('aria-pressed', String(playing));
+        if (playing) {
+          globalBars.classList.remove('hidden');
+          globalBars.classList.add('flex');
+          globalLabel.textContent = `❚❚ ${mood.label}`;
+        } else {
+          globalBars.classList.add('hidden');
+          globalBars.classList.remove('flex');
+          globalLabel.textContent = '▶ Ovozni yoqish';
+        }
+      }
+
+      // Console details
+      document.getElementById('activeSoundTitle').textContent = mood.label;
+      document.getElementById('activeSoundDescription').textContent = mood.description;
+      document.getElementById('pairedPlantHint').textContent = mood.pairedPlantName;
+
+      const statusPill = document.getElementById('activeSoundStatusPill');
+      if (statusPill) {
+        statusPill.textContent = playing ? 'Ijro etilmoqda' : 'To‘xtatilgan';
+        statusPill.className = playing
+          ? 'rounded-xl bg-moss-100 px-3 py-1 text-xs font-semibold text-moss-600'
+          : 'rounded-xl bg-sand-200/90 px-3 py-1 text-xs font-semibold text-forest-800';
+      }
+
+      const consolePlayIcon = document.getElementById('consolePlayIcon');
+      const consolePlayText = document.getElementById('consolePlayText');
+      if (consolePlayIcon && consolePlayText) {
+        consolePlayIcon.textContent = playing ? '❚❚' : '▶';
+        consolePlayText.textContent = playing ? 'Vaqtincha to‘xtatish' : 'Tinglashni boshlash';
+      }
+
+      // Refresh plant cards to highlight active sound preview state
+      renderPlantsGrid();
+    }
+
+    // =========================================================================
+    // CATEGORY FILTER & PLANTS EXPLORER GRID
+    // =========================================================================
+    function renderPlantCategoryTabs() {
+      const bar = document.getElementById('plantCategoryBar');
+      if (!bar) return;
+      bar.innerHTML = '';
+
+      PLANT_CATEGORIES.forEach(cat => {
+        const active = studioState.selectedCategory === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'rounded-2xl bg-forest-900 px-4 py-2 text-xs font-semibold text-cream-50 shadow-sm transition sm:text-sm'
+          : 'rounded-2xl border border-sand-300 bg-cream-50 px-4 py-2 text-xs font-semibold text-forest-800 transition hover:border-terracotta-500/50 hover:bg-sand-100 sm:text-sm';
+        btn.textContent = cat;
+
+        btn.addEventListener('click', () => {
+          studioState.selectedCategory = cat;
+          renderPlantCategoryTabs();
+          renderPlantsGrid();
+        });
+
+        bar.appendChild(btn);
+      });
+    }
+
+    function getFilteredPlants() {
+      const q = studioState.searchQuery.trim().toLowerCase();
+      return INDOOR_PLANTS.filter(plant => {
+        const matchesCategory =
+          studioState.selectedCategory === 'Barchasi' ||
+          plant.categories.includes(studioState.selectedCategory);
+        if (!matchesCategory) return false;
+
+        if (!q) return true;
+        const haystack = [
+          plant.name,
+          plant.latin,
+          plant.primaryCategory,
+          plant.careLevel,
+          plant.lightNeeds,
+          plant.wateringRhythm,
+          plant.soundLabel,
+          plant.description
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return haystack.includes(q);
+      });
+    }
+
+    function renderPlantsGrid() {
+      const grid = document.getElementById('plantsGrid');
+      const emptyBox = document.getElementById('emptyPlantsState');
+      if (!grid || !emptyBox) return;
+
+      const plants = getFilteredPlants();
+      grid.innerHTML = '';
+
+      if (plants.length === 0) {
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+
+      plants.forEach(plant => {
+        const isInRoom = studioState.myRoomIds.includes(plant.id);
+        const isSoundActiveHere =
+          soundEngine.isPlaying && soundEngine.currentMood === plant.soundMood;
+
+        const card = document.createElement('article');
+        card.className =
+          'flex flex-col justify-between rounded-3xl border border-sand-200 bg-cream-50 p-5 shadow-card transition hover:-translate-y-1 hover:border-moss-500/55 sm:p-6';
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-sand-200 bg-sand-100 text-2xl">
+                  ${plant.emoji}
+                </div>
+                <div>
+                  <span class="inline-block rounded-full bg-moss-100 px-2.5 py-0.5 text-[11px] font-semibold text-moss-600">
+                    ${escapeHtml(plant.primaryCategory)}
+                  </span>
+                  <h3 class="mt-1 cursor-pointer font-editorial text-xl font-bold text-forest-950 transition hover:text-terracotta-600" data-open-plant="${plant.id}">
+                    ${escapeHtml(plant.name)}
+                  </h3>
+                </div>
+              </div>
+
+              <span class="shrink-0 rounded-xl bg-sand-100 px-2.5 py-1 text-xs font-semibold text-terracotta-600">
+                ${escapeHtml(plant.careLevel)}
+              </span>
+            </div>
+
+            <p class="mt-3 text-sm leading-relaxed text-forest-800/85">
+              ${escapeHtml(plant.description)}
+            </p>
+
+            <!-- Care Metadata -->
+            <div class="mt-4 space-y-2 rounded-2xl border border-sand-200/90 bg-sand-100/65 p-3.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-forest-800/70">☀️ Yorug‘lik:</span>
+                <span class="font-semibold text-forest-950 text-right">${escapeHtml(plant.lightNeeds)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-forest-800/70">💧 Sug‘orish:</span>
+                <span class="font-semibold text-forest-950 text-right">${escapeHtml(plant.wateringRhythm)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-forest-800/70">🎵 Muhit ohangi:</span>
+                <span class="font-semibold text-moss-600 text-right">${escapeHtml(plant.soundLabel)}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Actions: Sound Preview + Batafsil -->
+          <div class="mt-5 flex items-center justify-between gap-2.5 border-t border-sand-200 pt-4">
+            <button
+              type="button"
+              data-preview-mood="${plant.soundMood}"
+              data-preview-plant="${plant.name}"
+              class="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
+                isSoundActiveHere
+                  ? 'border-terracotta-500 bg-terracotta-500 text-white'
+                  : 'border-sand-300 bg-sand-100/80 text-forest-900 hover:border-moss-500 hover:bg-moss-100/70'
+              }"
+            >
+              <span>${isSoundActiveHere ? '❚❚' : '♪'}</span>
+              <span>${isSoundActiveHere ? 'To‘xtatish' : `${escapeHtml(plant.soundLabel)}ni tinglash`}</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                data-open-plant="${plant.id}"
+                class="rounded-xl bg-forest-900 px-3.5 py-2 text-xs font-semibold text-cream-50 transition hover:bg-forest-800"
+              >
+                Batafsil
+              </button>
+              <button
+                type="button"
+                data-room-toggle="${plant.id}"
+                title="${isInRoom ? 'Mening Xonamda bor' : 'Mening Xonamga qo‘shish'}"
+                class="rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                  isInRoom
+                    ? 'border-moss-500/40 bg-moss-100 text-moss-600'
+                    : 'border-terracotta-500/40 bg-terracotta-100/70 text-terracotta-600 hover:bg-terracotta-500 hover:text-white'
+                }"
+              >
+                ${isInRoom ? '✓ Xonada' : '+ Xona'}
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelectorAll('[data-open-plant]').forEach(el => {
+          el.addEventListener('click', () => openPlantDetailModal(plant.id));
+        });
+
+        card.querySelector('[data-preview-mood]')?.addEventListener('click', () => {
+          soundEngine.toggle(plant.soundMood);
+          showToast(
+            soundEngine.isPlaying
+              ? `${plant.name} uchun “${plant.soundLabel}” ohangi yoqildi`
+              : 'Muhit ohangi to‘xtatildi'
+          );
+        });
+
+        card.querySelector('[data-room-toggle]')?.addEventListener('click', () => {
+          togglePlantInMyRoom(plant.id);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // PLANT DETAIL MODAL
+    // =========================================================================
+    const plantDetailModal = document.getElementById('plantDetailModal');
+
+    function openPlantDetailModal(plantId) {
+      const plant = INDOOR_PLANTS.find(p => p.id === plantId);
+      if (!plant) return;
+
+      studioState.activeModalPlantId = plant.id;
+
+      document.getElementById('plantModalCategory').textContent = plant.categories.join(' • ');
+      document.getElementById('plantModalDifficulty').textContent = `Parvarish: ${plant.careLevel}`;
+      document.getElementById('plantModalEmoji').textContent = plant.emoji;
+      document.getElementById('plantModalTitle').textContent = plant.name;
+      document.getElementById('plantModalLatin').textContent = plant.latin;
+      document.getElementById('plantModalDesc').textContent = plant.description;
+      document.getElementById('plantModalLight').textContent = plant.lightNeeds;
+      document.getElementById('plantModalWater').textContent = plant.wateringRhythm;
+      document.getElementById('plantModalDiffText').textContent = plant.careLevel;
+      document.getElementById('plantModalSoundTitle').textContent = `${plant.soundLabel} (Muhit ohangi)`;
+      document.getElementById('plantModalPairingNote').textContent = plant.pairingNote;
+
+      const tipsList = document.getElementById('plantModalTipsList');
+      tipsList.innerHTML = '';
+      plant.careTips.forEach(tip => {
+        const li = document.createElement('li');
+        li.textContent = tip;
+        tipsList.appendChild(li);
+      });
+
+      syncModalActionButtons(plant);
+
+      plantDetailModal.classList.remove('hidden');
+      plantDetailModal.classList.add('flex');
+    }
+
+    function syncModalActionButtons(plant) {
+      const isInRoom = studioState.myRoomIds.includes(plant.id);
+      const addBtn = document.getElementById('plantModalAddToRoomBtn');
+      if (addBtn) {
+        addBtn.textContent = isInRoom
+          ? '✓ Mening Xonamda (Olib tashlash)'
+          : '+ Mening Xonamga qo‘shish';
+      }
+
+      const soundBtn = document.getElementById('plantModalPlaySoundBtn');
+      if (soundBtn) {
+        const playingThis =
+          soundEngine.isPlaying && soundEngine.currentMood === plant.soundMood;
+        soundBtn.textContent = playingThis
+          ? `❚❚ ${plant.soundLabel}ni to‘xtatish`
+          : `♪ ${plant.soundLabel}ni eshitish`;
+      }
+    }
+
+    function closePlantDetailModal() {
+      plantDetailModal.classList.add('hidden');
+      plantDetailModal.classList.remove('flex');
+      studioState.activeModalPlantId = null;
+    }
+
+    document.getElementById('closePlantModalBtn').addEventListener('click', closePlantDetailModal);
+    document.getElementById('closePlantModalFooterBtn').addEventListener('click', closePlantDetailModal);
+    plantDetailModal.addEventListener('click', e => {
+      if (e.target === plantDetailModal) closePlantDetailModal();
+    });
+
+    document.getElementById('plantModalPlaySoundBtn').addEventListener('click', () => {
+      const plant = INDOOR_PLANTS.find(p => p.id === studioState.activeModalPlantId);
+      if (!plant) return;
+      soundEngine.toggle(plant.soundMood);
+      syncModalActionButtons(plant);
+    });
+
+    document.getElementById('plantModalAddToRoomBtn').addEventListener('click', () => {
+      if (!studioState.activeModalPlantId) return;
+      const plant = INDOOR_PLANTS.find(p => p.id === studioState.activeModalPlantId);
+      togglePlantInMyRoom(studioState.activeModalPlantId);
+      if (plant) syncModalActionButtons(plant);
+    });
+
+    // =========================================================================
+    // "MENING XONAM" (MY ROOM) COLLECTION DRAWER
+    // =========================================================================
+    const myRoomDrawerOverlay = document.getElementById('myRoomDrawerOverlay');
+
+    function openMyRoomDrawer() {
+      renderMyRoomDrawer();
+      myRoomDrawerOverlay.classList.remove('hidden');
+      myRoomDrawerOverlay.classList.add('flex');
+    }
+
+    function closeMyRoomDrawer() {
+      myRoomDrawerOverlay.classList.add('hidden');
+      myRoomDrawerOverlay.classList.remove('flex');
+    }
+
+    function togglePlantInMyRoom(plantId) {
+      const plant = INDOOR_PLANTS.find(p => p.id === plantId);
+      if (!plant) return;
+
+      const idx = studioState.myRoomIds.indexOf(plantId);
+      if (idx >= 0) {
+        studioState.myRoomIds.splice(idx, 1);
+        showToast(`${plant.name} “Mening Xonam”dan olib tashlandi`);
+      } else {
+        studioState.myRoomIds.push(plantId);
+        showToast(`${plant.name} “Mening Xonam”ga qo‘shildi`);
+      }
+
+      updateMyRoomBadge();
+      renderPlantsGrid();
+      renderMyRoomDrawer();
+    }
+
+    function updateMyRoomBadge() {
+      const badge = document.getElementById('myRoomCountBadge');
+      if (badge) {
+        badge.textContent = String(studioState.myRoomIds.length);
+      }
+    }
+
+    function renderMyRoomDrawer() {
+      const container = document.getElementById('myRoomListContainer');
+      const avgDiffEl = document.getElementById('roomAvgDifficulty');
+      const waterSummaryEl = document.getElementById('roomWateringSummary');
+      if (!container || !avgDiffEl || !waterSummaryEl) return;
+
+      const selectedPlants = studioState.myRoomIds
+        .map(id => INDOOR_PLANTS.find(p => p.id === id))
+        .filter(Boolean);
+
+      container.innerHTML = '';
+
+      if (selectedPlants.length === 0) {
+        avgDiffEl.textContent = '—';
+        waterSummaryEl.textContent = 'O‘simlik qo‘shing';
+        container.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-sand-300 bg-sand-100/65 p-8 text-center">
+            <p class="font-editorial text-base font-semibold text-forest-950">
+              “Mening Xonam” hozircha bo‘sh
+            </p>
+            <p class="mt-1 text-xs text-forest-800/75">
+              Katalogdan o‘simlik tanlab, xonangizga joylashtiring.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      // Compute average difficulty
+      const avgScore =
+        selectedPlants.reduce((sum, p) => sum + p.difficultyScore, 0) / selectedPlants.length;
+      avgDiffEl.textContent = avgScore <= 1.35 ? 'Juda oson' : avgScore <= 1.75 ? 'Oson – O‘rtacha' : 'O‘rtacha';
+
+      // Watering summary
+      const hasFrequent = selectedPlants.some(p => p.difficultyScore >= 2);
+      waterSummaryEl.textContent = hasFrequent
+        ? 'Haftada 1–2 marta nazorat'
+        : 'Haftada 1 yoki 2 haftada 1';
+
+      selectedPlants.forEach(plant => {
+        const itemCard = document.createElement('div');
+        itemCard.className =
+          'flex items-center justify-between gap-3 rounded-2xl border border-sand-200 bg-sand-100/75 p-3.5';
+
+        itemCard.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cream-50 text-xl border border-sand-200">
+              ${plant.emoji}
+            </span>
+            <div class="min-w-0">
+              <h4 class="truncate font-editorial text-sm font-bold text-forest-950">
+                ${escapeHtml(plant.name)}
+              </h4>
+              <p class="truncate text-[11px] text-forest-800/75">
+                💧 ${escapeHtml(plant.wateringShort)} • 🎵 ${escapeHtml(plant.soundLabel)}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-remove-room="${plant.id}"
+            aria-label="${escapeHtml(plant.name)} ni olib tashlash"
+            class="rounded-xl px-2.5 py-1.5 text-xs font-semibold text-terracotta-600 transition hover:bg-terracotta-100"
+          >
+            O‘chirish
+          </button>
+        `;
+
+        itemCard.querySelector('[data-remove-room]')?.addEventListener('click', () => {
+          togglePlantInMyRoom(plant.id);
+        });
+
+        container.appendChild(itemCard);
+      });
+    }
+
+    document.getElementById('openMyRoomBtn').addEventListener('click', openMyRoomDrawer);
+    document.getElementById('heroOpenRoomBtn').addEventListener('click', openMyRoomDrawer);
+    document.getElementById('footerOpenRoomBtn').addEventListener('click', openMyRoomDrawer);
+    document.getElementById('closeMyRoomBtn').addEventListener('click', closeMyRoomDrawer);
+    document.getElementById('closeMyRoomDoneBtn').addEventListener('click', closeMyRoomDrawer);
+    myRoomDrawerOverlay.addEventListener('click', e => {
+      if (e.target === myRoomDrawerOverlay) closeMyRoomDrawer();
+    });
+
+    document.getElementById('clearMyRoomBtn').addEventListener('click', () => {
+      studioState.myRoomIds = [];
+      updateMyRoomBadge();
+      renderPlantsGrid();
+      renderMyRoomDrawer();
+      showToast('“Mening Xonam” ro‘yxati tozalandi');
+    });
+
+    // =========================================================================
+    // EVENT LISTENERS: SOUND, SEARCH, RITUALS & FOOTER
+    // =========================================================================
+    document.querySelectorAll('#headerMoodSwitcher .mood-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const moodId = btn.getAttribute('data-mood');
+        soundEngine.play(moodId);
+        showToast(`“${SOUND_MOODS[moodId].label}” ohangi yoqildi`);
+      });
+    });
+
+    document.querySelectorAll('.console-mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const moodId = btn.getAttribute('data-console-mood');
+        soundEngine.play(moodId);
+        showToast(`“${SOUND_MOODS[moodId].label}” ohangi tanlandi`);
+      });
+    });
+
+    document.getElementById('globalSoundToggleBtn').addEventListener('click', () => {
+      soundEngine.toggle();
+    });
+
+    document.getElementById('consolePlayBtn').addEventListener('click', () => {
+      soundEngine.toggle();
+    });
+
+    document.getElementById('masterVolumeSlider').addEventListener('input', e => {
+      soundEngine.setVolume(e.target.value);
+    });
+
+    document.getElementById('focusPairedPlantBtn').addEventListener('click', () => {
+      const mood = SOUND_MOODS[soundEngine.currentMood] || SOUND_MOODS.rain;
+      if (mood.pairedPlantId) {
+        openPlantDetailModal(mood.pairedPlantId);
+      }
+    });
+
+    document.getElementById('plantSearchInput').addEventListener('input', e => {
+      studioState.searchQuery = e.target.value;
+      renderPlantsGrid();
+    });
+
+    document.getElementById('resetPlantFiltersBtn').addEventListener('click', () => {
+      studioState.selectedCategory = 'Barchasi';
+      studioState.searchQuery = '';
+      const input = document.getElementById('plantSearchInput');
+      if (input) input.value = '';
+      renderPlantCategoryTabs();
+      renderPlantsGrid();
+    });
+
+    // Ritual cards triggers
+    document.querySelectorAll('.ritual-trigger-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const moodId = btn.getAttribute('data-ritual-mood');
+        const plantId = btn.getAttribute('data-ritual-plant');
+        if (moodId) {
+          soundEngine.play(moodId);
+        }
+        if (plantId && !studioState.myRoomIds.includes(plantId)) {
+          studioState.myRoomIds.push(plantId);
+          updateMyRoomBadge();
+          renderMyRoomDrawer();
+        }
+        renderPlantsGrid();
+        const plantObj = INDOOR_PLANTS.find(p => p.id === plantId);
+        const moodObj = SOUND_MOODS[moodId];
+        showToast(
+          `Marosim faol: ${plantObj ? plantObj.name : ''} + ${moodObj ? moodObj.label : ''}`
+        );
+      });
+    });
+
+    // Footer care tip rotation & studio reset
+    document.getElementById('nextCareTipBtn').addEventListener('click', () => {
+      studioState.tipIndex = (studioState.tipIndex + 1) % CARE_TIPS_POOL.length;
+      const tipEl = document.getElementById('footerCareTipText');
+      if (tipEl) tipEl.textContent = CARE_TIPS_POOL[studioState.tipIndex];
+    });
+
+    document.getElementById('footerResetRoomBtn').addEventListener('click', () => {
+      soundEngine.pause();
+      soundEngine.currentMood = 'rain';
+      studioState.myRoomIds = ['monstera', 'lavanda'];
+      studioState.selectedCategory = 'Barchasi';
+      studioState.searchQuery = '';
+      const searchEl = document.getElementById('plantSearchInput');
+      if (searchEl) searchEl.value = '';
+      updateMyRoomBadge();
+      renderPlantCategoryTabs();
+      renderMyRoomDrawer();
+      syncSoundUI();
+      showToast('Studio sozlamalari boshlang‘ich holatga qaytarildi');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closePlantDetailModal();
+        closeMyRoomDrawer();
+      }
+    });
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('footerYear');
+      if (yearEl) {
+        yearEl.textContent = String(Math.max(2026, new Date().getFullYear()));
+      }
+
+      updateMyRoomBadge();
+      renderPlantCategoryTabs();
+      renderPlantsGrid();
+      renderMyRoomDrawer();
+      syncSoundUI();
+    });
+  </script>
+</body>
+</html>
